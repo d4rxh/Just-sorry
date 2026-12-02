@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Just Sorry · 100 Languages in Sakura Bloom</title>
+  <meta name="description" content="A heartfelt decorative Sakura blossom animation expressing 'I am sorry' across 100 world languages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="sanctuary" id="sanctuary">
+
+    <!-- Fullscreen 3D-Inspired Botanical Sakura Canvas (Branch -> Buds -> Bilobed Blooms -> Falling Petals) -->
+    <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+    <!-- Drifting Background Whisper Layer of Multilingual Apologies -->
+    <div class="whisper-layer" id="whisper-layer" aria-hidden="true"></div>
+
+    <!-- Top Controls & Decorative Botanical Header -->
+    <header class="top-bar">
+      <div class="brand-crest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C14.2 5.2 15.5 7.5 12 11C8.5 7.5 9.8 5.2 12 2Z" fill="#F9A8D4" opacity="0.9"/>
+          <path d="M21.5 9C18.2 10.6 15.6 11.4 12.8 11.2C14.6 8.2 17.5 6.8 21.5 9Z" fill="#F472B6" opacity="0.85"/>
+          <path d="M17.8 20C15 17.4 13.4 15.2 12.6 12.3C15.9 12.5 18.2 15.4 17.8 20Z" fill="#FBCFE8" opacity="0.9"/>
+          <path d="M6.2 20C5.8 15.4 8.1 12.5 11.4 12.3C10.6 15.2 9 17.4 6.2 20Z" fill="#FBCFE8" opacity="0.9"/>
+          <path d="M2.5 9C6.5 6.8 9.4 8.2 11.2 11.2C8.4 11.4 5.8 10.6 2.5 9Z" fill="#F472B6" opacity="0.85"/>
+          <circle cx="12" cy="11.6" r="1.7" fill="#FDE68A"/>
+        </svg>
+        <span>Sakura · 100 Apologies</span>
+      </div>
+
+      <div class="controls-pill">
+        <button type="button" class="pill-btn" id="btn-pause" title="Pause / Resume">
+          <svg id="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="lbl-pause">Pause</span>
+        </button>
+        <button type="button" class="pill-btn" id="btn-replay" title="Replay Full Bloom">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Replay</span>
+        </button>
+        <button type="button" class="pill-btn accent" id="btn-gallery" title="Browse All 100 Languages">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>100 Languages</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ornate Decorative Centerpiece Medallion -->
+    <section class="apology-stage" aria-live="polite">
+      <div class="ornate-card" id="ornate-card">
+
+        <!-- Corner Filigree Flourishes -->
+        <svg class="corner-flourish tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 52C6 26 26 6 52 6" stroke="url(#roseGold)" stroke-width="1.4"/>
+          <path d="M12 42C12 24 24 12 42 12" stroke="url(#roseGold)" stroke-width="0.9" opacity="0.65"/>
+          <circle cx="14" cy="14" r="2.2" fill="#FDE68A"/>
+          <defs>
+            <linearGradient id="roseGold" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="100%" stop-color="#F472B6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="corner-flourish tr" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M6 52C6 26 26 6 52 6" stroke="#F9A8D4" stroke-width="1.4"/><path d="M12 42C12 24 24 12 42 12" stroke="#FDE68A" stroke-width="0.9" opacity="0.65"/><circle cx="14" cy="14" r="2.2" fill="#FDE68A"/></svg>
+        <svg class="corner-flourish bl" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M6 52C6 26 26 6 52 6" stroke="#F9A8D4" stroke-width="1.4"/><path d="M12 42C12 24 24 12 42 12" stroke="#FDE68A" stroke-width="0.9" opacity="0.65"/><circle cx="14" cy="14" r="2.2" fill="#FDE68A"/></svg>
+        <svg class="corner-flourish br" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M6 52C6 26 26 6 52 6" stroke="#FDE68A" stroke-width="1.4"/><path d="M12 42C12 24 24 12 42 12" stroke="#F9A8D4" stroke-width="0.9" opacity="0.65"/><circle cx="14" cy="14" r="2.2" fill="#FDE68A"/></svg>
+
+        <!-- Ornamental Top Divider -->
+        <div class="card-crest-line">
+          <span class="hairline"></span>
+          <span class="recipient-tag" id="recipient-tag">From the bottom of my heart</span>
+          <span class="hairline"></span>
+        </div>
+
+        <!-- Primary Decorative "I'm Sorry" Display -->
+        <div class="sorry-showcase" id="sorry-showcase">
+          <div class="lang-pill-badge">
+            <span id="active-index">01 / 100</span>
+            <span class="sep">·</span>
+            <span id="active-language">English</span>
+          </div>
+
+          <h1 class="sorry-native" id="active-native">I'm truly sorry</h1>
+          <p class="sorry-roman" id="active-roman">Please forgive me</p>
+        </div>
+
+        <!-- Delicate Decorative Footer & Manual Navigation -->
+        <div class="card-controls-row">
+          <button type="button" class="nav-circle-btn" id="btn-prev" aria-label="Previous Language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <p class="sincere-note" id="sincere-note">Tap anywhere to scatter Sakura petals</p>
+
+          <button type="button" class="nav-circle-btn" id="btn-next" aria-label="Next Language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Thin Blooming Progress Line -->
+        <div class="cycle-track">
+          <div class="cycle-fill" id="cycle-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Subtle Botanical Stage Note -->
+    <footer class="stage-footer">
+      <span id="stage-status">Stage 01 · Branch Awakening</span>
+    </footer>
+
+    <!-- Full Decorative 100 Languages Petal Mosaic Overlay -->
+    <aside class="mosaic-modal" id="mosaic-modal" aria-hidden="true">
+      <div class="mosaic-panel">
+        <div class="mosaic-head">
+          <div>
+            <h2>100 Ways to Say "I'm Sorry"</h2>
+            <p>Select any language petal to feature it in bloom</p>
+          </div>
+          <button type="button" class="close-mosaic" id="btn-close-mosaic" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mosaic-search-bar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="mosaic-search" placeholder="Search Hindi, Japanese, French, Tamil, Arabic..." autocomplete="off" />
+        </div>
+
+        <div class="mosaic-grid" id="mosaic-grid"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
